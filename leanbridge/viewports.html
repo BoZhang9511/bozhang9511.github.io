@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LeanBridge · Responsive layout tests</title>
+<style>
+body{margin:24px;background:#e9edf4;color:#172854;font:16px system-ui}
+a{color:#214cb2}h1{font-size:20px;margin:0 0 6px}p{margin:0 0 15px}
+main{display:flex;flex-wrap:wrap;gap:24px}
+figure{margin:0;width:var(--w);height:var(--h)}
+iframe{border:0;box-shadow:0 4px 16px #18244326;border-radius:18px;transform-origin:top left;transform:scale(.64)}
+figcaption{margin:0 0 10px;font-size:14px;font-weight:600}
+</style>
+<h1>LeanBridge layout tests</h1>
+<p><a href="./">Open full size</a> · These previews test browser widths. They do not emulate iOS.</p>
+<main></main>
+<script>
+for(const [w,h,k] of [[390,844,"triangle"],[820,1180,"abc"],[375,812,"flt-expanded"]]){
+  const f=document.createElement("figure"), c=document.createElement("figcaption"), frame=document.createElement("iframe");
+  f.style.setProperty("--w",(.64*w)+"px");f.style.setProperty("--h",(.64*h+38)+"px");
+  c.textContent=w+" × "+h;frame.title=k;frame.width=w;frame.height=h;
+  frame.onload=async()=>{
+    const d=frame.contentDocument;
+    if(!d||!d.getElementById("board")){c.textContent+=" · failed to load";return;}
+    await d.fonts.ready;
+    const spill=d.documentElement.scrollWidth-w;
+    c.textContent+=spill>0?" · overflow "+spill+" px":" · fits";
+  };
+  frame.src="./index.html#"+k;
+  f.append(c,frame);document.querySelector("main").append(f);
+}
+</script>
+</html>

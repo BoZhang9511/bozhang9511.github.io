@@ -1,0 +1,9 @@
+Python 3.12.16
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib session startup with first check, ms 8861.438
+triangle {'variables': 4, 'rows': 3, 'degree': 2, 'bytes': 97, 'assignment_bytes': 10, 'elapsed_ms': {'compile': 19.623, 'encode': 43.081, 'check_rows': 0.005, 'decode_with_Lean': 38.509}}
+square {'variables': 1, 'rows': 1, 'degree': 1, 'bytes': 81, 'assignment_bytes': 47, 'elapsed_ms': {'compile': 485.251, 'encode': 340.671, 'check_rows': 0.003, 'decode_with_Lean': 326.574}}
+machine input 7, arithmetic only {'variables': 9703, 'rows': 7228, 'degree': 3, 'bytes': 377878, 'assignment_bytes': 64325, 'elapsed_ms': {'compile': 89.5, 'emit_graph': 167.652}}
+graph nodes 1475
+machine input 4095, arithmetic only {'variables': 9703, 'rows': 7228, 'degree': 3, 'bytes': 377878, 'assignment_bytes': 2010875, 'elapsed_ms': {'compile': 89.5, 'emit_graph': 239.635}}
+graph nodes 110535

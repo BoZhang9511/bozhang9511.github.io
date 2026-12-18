@@ -1,0 +1,1 @@
+{"mode":"natural","goal":"∃ x y : Nat, x^2 + y^2 = 25 ∧ 0 < x ∧ x < y\n","prelude":"import Mathlib","spec":{"arity":2,"body":["and",["eq",["add",["pow",["var",0],2],["pow",["var",1],2]],["lit",25]],["and",["lt",["lit",0],["var",0]],["lt",["var",0],["var",1]]]]},"system":{"variables":4,"rows":[[[25],[-1,0,0],[-1,1,1]],[[-1],[1,0],[-1,2]],[[-1],[-1,0],[1,1],[-1,3]]]}}
