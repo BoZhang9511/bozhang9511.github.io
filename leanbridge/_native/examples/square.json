@@ -1,1 +1,0 @@
-{"mode":"certificate","goal":"∀ x y : ℝ, (x + y)^2 = x^2 + 2*x*y + y^2\n","prelude":"import Mathlib","proofs":["by intros; ring"],"refutation":null,"system":{"variables":1,"rows":[[[{"$hex":"-0x1627920696e74726f733b2072696e67"}],[1,0]]]}}

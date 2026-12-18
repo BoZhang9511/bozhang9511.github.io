@@ -1,1 +1,0 @@
-{"mode":"certificate","goal":"2 + 2 = (5 : ℕ)","prelude":"import Mathlib","proofs":[],"refutation":"by decide","system":{"variables":0,"rows":[[[-1]]]}}
