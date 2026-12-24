@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bo Zhang · Mathematics · Capital Normal University</title>
+  <meta name="author" content="Bo Zhang">
+  <meta name="description" content="Bo Zhang, research assistant at Capital Normal University in Beijing. Research in algebraic geometry, motivic homotopy theory and motivic integration. Preprints and notes.">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect rx='9' width='40' height='40' fill='%231c5080'/%3E%3Cpath d='M9 9h22v22H9zM9 9l22 22' stroke='white' stroke-width='1.6' fill='none'/%3E%3Ccircle cx='9' cy='9' r='3.5' fill='%23fff'/%3E%3Ccircle cx='31' cy='31' r='3.5' fill='%23f9ac74'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --paper:#fcfcfa; --ink:#152e43; --text:#304756; --muted:#556773;
+      --blue:#145688; --rust:#aa472b; --rule:#ced5d4;
+      --book:Georgia,'Times New Roman',serif;
+      --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      --mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+    }
+    * {box-sizing:border-box}
+    html {scroll-padding-top:2rem}
+    body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+    .page {width:min(1060px,87%);margin:auto}
+    h1,h2,h3,p,figure {margin:0}
+    h1,h2,h3 {font-family:var(--book);font-weight:400;text-wrap:pretty}
+    a {color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+    a:hover,summary:hover {color:var(--rust)}
+    :focus-visible {outline:2px solid var(--blue);outline-offset:5px}
+    ::selection {background:#d7e6f1;color:var(--ink)}
+    .skip {position:absolute;top:-6em;padding:.4em 1em;background:white;z-index:9}
+    .skip:focus {top:.5rem}
+    .icon {width:1.08em;height:1.08em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.17em;flex:none}
+    header,nav,.brand,.links,.action,footer,.contact,.top {display:flex;align-items:center}
+    header,footer {justify-content:space-between}
+    header {height:82px;border-bottom:1px solid var(--rule)}
+    header a,.action,.top,.contact {text-decoration:none}
+    .brand {gap:13px;color:var(--ink);font:500 12px var(--mono);letter-spacing:.15em;text-transform:uppercase}
+    .brand svg {width:35px;height:35px;color:var(--blue)}
+    nav {gap:clamp(20px,3.2vw,44px);font-size:14px;font-weight:500}
+    nav a {padding:10px 0}
+    nav a:hover,.action:hover,.top:hover,h3 a:hover {text-decoration:underline;text-decoration-thickness:1px}
+    #about {display:grid;grid-template-columns:1.45fr 1fr;gap:30px;align-items:center;padding:49px 0 54px}
+    h1 {font-size:clamp(68px,7.4vw,94px);line-height:1.03;letter-spacing:-.048em;margin-left:-.037em}
+    .position {font-size:clamp(1rem,1.44vw,1.1875rem);margin:13px 0 20px;color:var(--blue);font-weight:500;letter-spacing:-.02em}
+    .bio {color:var(--text);font-size:clamp(1rem,1.32vw,1.12rem);line-height:1.75;max-width:55ch;text-wrap:pretty}
+    .contact-row {display:flex;align-items:center;flex-wrap:wrap;gap:8px 27px;margin-top:20px}
+    .contact {gap:9px;width:fit-content;color:var(--blue);font-size:15px;padding:4px 0}
+    .position span {display:block;color:var(--muted);font-size:.91em;font-weight:400;letter-spacing:0;margin-top:1px}
+    .credit {font-size:15px;color:var(--text);margin-top:6px}
+    .contact span {border-bottom:1px solid #a4bbca;line-height:1.55}
+    .contact svg {width:19px;height:19px}
+    figure {position:relative;width:100%;max-width:410px;justify-self:end}
+    .surface {display:block;height:auto;width:100%;overflow:visible}
+    .catalogue {border-top:1.4px solid var(--ink);padding-top:26px}
+    .section-title {display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px}
+    h2 {font-size:clamp(32px,3.4vw,41px);line-height:1.18;letter-spacing:-.035em}
+    article {display:grid;grid-template-columns:130px 1fr auto;align-items:baseline;gap:12px 18px;padding:24px 0 23px}
+    article+article {border-top:1px solid var(--rule)}
+    time,.type {font:13px/1.65 var(--mono);letter-spacing:.02em;color:var(--muted)}
+    h3 {font-size:clamp(21px,1.95vw,25px);line-height:1.23;letter-spacing:-.018em}
+    h3 a {text-decoration:none}
+    .links {gap:22px;justify-self:end}
+    .action,summary,.top {gap:6px;font:500 14px/1.6 var(--sans);color:var(--blue)}
+    .links a {padding:4px 0}
+    .links .icon {width:14px;height:14px}
+    .paper {min-width:0}
+    details {margin-top:8px}
+    summary {list-style:none;cursor:pointer;display:flex;gap:8px;align-items:center;width:fit-content;max-width:100%;font-size:14px;padding:3px 0}
+    summary::-webkit-details-marker {display:none}
+    .id {color:var(--muted);font:12.5px/1.5 var(--mono);border-right:1px solid var(--rule);margin-right:5px;padding-right:13px}
+    summary .icon {width:13px;height:13px;stroke-width:1.75}
+    details[open] summary .icon {transform:rotate(45deg)}
+    details p {margin:13px 0 3px;color:var(--text);font-size:1rem;line-height:1.75;max-width:70ch}
+    #notes,#education {margin-top:38px}
+    #education .paper {grid-column:2/-1}
+    #education p {color:var(--text);font-size:1rem;line-height:1.7;margin-top:5px;max-width:78ch;text-wrap:pretty}
+    #education article:last-child {padding-bottom:37px}
+    #notes article {padding-bottom:32px}
+    footer {border-top:1px solid var(--rule);padding:25px 0 38px;gap:18px;color:var(--muted);font-size:13px}
+    .top {font-size:13px;white-space:nowrap}
+    @media(max-width:950px) {
+      .page {width:89%}
+      #about {grid-template-columns:1.5fr 1fr;gap:16px}
+      article {grid-template-columns:92px 1fr auto;gap:12px}
+      .links {gap:15px}
+    }
+    @media(max-width:760px) {
+      header {height:70px}
+      .page {width:90%}
+      .brand span {display:none}
+      nav {gap:23px;font-size:14px}
+      #about {display:block;padding:40px 0 29px}
+      .position {margin:12px 0 16px}
+      .bio {max-width:64ch}
+      .contact-row {margin-top:16px}
+      figure {width:min(79%,303px);margin:23px auto 0}
+      article {grid-template-columns:auto 1fr;gap:9px 12px;padding:20px 0}
+      .paper {grid-column:1/-1;grid-row:2}
+      .links {grid-column:2;grid-row:1;gap:21px}
+      .links a {padding:5px 0}
+      .action {font-size:13px}
+      .catalogue {padding-top:22px}
+      details {margin-top:9px}
+      summary {padding:4px 0}
+      time,.type {font-size:12px}
+      h3 {font-size:23px}
+      #notes,#education {margin-top:24px}
+      #education .paper {grid-column:1/-1}
+      #education .type {grid-column:1/-1}
+      footer {font-size:12px;align-items:baseline}
+    }
+    @media(max-width:500px) {
+      nav a[href="#about"] {display:none}
+    }
+    @media(max-width:410px) {
+      nav {gap:16px;font-size:13px}
+      .brand svg {width:30px;height:30px}
+      h1 {font-size:62px}
+      h3 {font-size:22px}
+    }
+    @media(max-width:360px) {
+      nav {gap:11px;font-size:12.5px}
+      .brand svg {width:25px}
+      .position {font-size:1rem}
+      .id {font-size:12px}
+    }
+    @media(prefers-reduced-motion:no-preference) {
+      html {scroll-behavior:smooth}
+      a,summary {transition:color .15s}
+    }
+    @media print {
+      @page {margin:16mm}
+      body {background:white;color:#111;font-size:11pt}
+      .page {width:100%}
+      nav,.top,.skip,summary .icon {display:none}
+      header {height:52px}
+      .brand span {display:inline}
+      #about {display:grid;grid-template-columns:1.8fr 1fr;padding:26px 0}
+      #about figure {display:block;margin:0;width:100%}
+      h1 {font-size:44pt}
+      h2 {font-size:22pt}
+      h3 {font-size:15pt}
+      .position,.bio {font-size:11pt}
+      article {break-inside:avoid;padding:12px 0}
+      footer {padding:12px 0}
+    }
+  </style>
+</head>
+<body id="top">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="paper" viewBox="0 0 20 20"><path d="M4 2h7l5 5v11H4zM11 2v5h5M7.5 11h5m-5 3h4"/></symbol>
+    <symbol id="down" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></symbol>
+  </svg>
+  <a href="#about" class="skip">Skip to main content</a>
+  <div class="page">
+    <header>
+      <a href="#top" class="brand" aria-label="Bo Zhang, home">
+        <svg aria-hidden="true" viewBox="0 0 36 36" stroke="currentColor" fill="none" stroke-width="1.6">
+          <path d="M6 6h24v24H6zM6 6l24 24M12 9l-3 3M24 27l3-3"/>
+          <g fill="#fcfcfa"><circle cx="6" cy="6" r="3.6"/><circle cx="30" cy="6" r="3.6"/><circle cx="6" cy="30" r="3.6"/></g>
+          <circle cx="30" cy="30" r="3.6" fill="#aa472b" stroke="#aa472b"/>
+        </svg>
+        <span>Mathematics</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#preprints">Preprints</a>
+        <a href="#notes">Notes</a>
+        <a href="#education">Education</a>
+        <a href="https://github.com/BoZhang9511">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <section id="about" aria-labelledby="name">
+        <div>
+          <h1 id="name">Bo Zhang</h1>
+          <p class="position">Research Assistant at Capital Normal University <span>School of Mathematical Sciences · Beijing, China</span></p>
+          <p class="bio">I work in algebraic geometry and motivic homotopy theory. I study algebraic cycles and use higher category theory to construct and compare categories of motives.</p>
+          <div class="contact-row">
+            <a class="contact" href="mailto:bozhang9511@gmail.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+              <span>bozhang9511@gmail.com</span>
+            </a>
+            <a class="contact" href="Bo-Zhang-CV.pdf" download="Bo-Zhang-CV.pdf" aria-label="Download my curriculum vitae as a PDF">
+              <svg class="icon" aria-hidden="true"><use href="#paper"/></svg>
+              <span>CV (PDF)</span>
+            </a>
+          </div>
+        </div>
+        <figure aria-label="Two families of lines on a quadric">
+          <svg class="surface" width="430" height="338" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 338" role="img" aria-labelledby="geometry-title geometry-desc">
+            <title id="geometry-title">A doubly ruled quadric</title>
+            <desc id="geometry-desc">On the hyperboloid x squared plus y squared minus z squared equals one, two straight lines pass through the marked point.</desc>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(211 168) rotate(22) scale(.9)">
+            <path d="M-183 0H183M-46 -65L46 65M0 -174V174" stroke="#718698" stroke-width="0.77" opacity="0.6" stroke-dasharray="3 4"/>
+            <path d="M72 143.19L72 154.51M72 -143.19L72 -154.51M23.26 149.24L19.84 160.33M109.78 -131.66L113.2 -142.76M-29.02 148.87L-35.33 159.35M130.84 -116.39L137.16 -126.87M-76.88 142.15L-85.13 151.71M131.99 -99.71L140.24 -109.27M-113.04 130.1L-121.97 138.57M113.04 -84.17L121.97 -92.63M-131.99 114.55L-140.24 121.93M76.88 -72.12L85.13 -79.49M-130.84 97.88L-137.16 104.33M29.02 -65.4L35.33 -71.84M-109.78 82.61L-113.2 88.44M-23.26 -65.03L-19.84 -70.86M-72 71.07L-72 76.69M-72 -71.07L-72 -76.69M-23.26 65.03L-19.84 70.86M-109.78 -82.61L-113.2 -88.44M29.02 65.4L35.33 71.84M-130.84 -97.88L-137.16 -104.33M76.88 72.12L85.13 79.49M-131.99 -114.55L-140.24 -121.93M113.04 84.17L121.97 92.63M-113.04 -130.1L-121.97 -138.57M131.99 99.71L140.24 109.27M-76.88 -142.15L-85.13 -151.71M130.84 116.39L137.16 126.87M-29.02 -148.87L-35.33 -159.35M109.78 131.66L113.2 142.76M23.26 -149.24L19.84 -160.33" stroke="#497899" stroke-width="0.52" opacity="0.48" />
+            <path d="M72 71.07L72 76.69M72 -71.07L72 -76.69M109.78 82.61L113.2 88.44M23.26 -65.03L19.84 -70.86M130.84 97.88L137.16 104.33M-29.02 -65.4L-35.33 -71.84M131.99 114.55L140.24 121.93M-76.88 -72.12L-85.13 -79.49M113.04 130.1L121.97 138.57M-113.04 -84.17L-121.97 -92.63M76.88 142.15L85.13 151.71M-131.99 -99.71L-140.24 -109.27M29.02 148.87L35.33 159.35M-130.84 -116.39L-137.16 -126.87M-23.26 149.24L-19.84 160.33M-109.78 -131.66L-113.2 -142.76M-72 143.19L-72 154.51M-72 -143.19L-72 -154.51M-109.78 131.66L-113.2 142.76M-23.26 -149.24L-19.84 -160.33M-130.84 116.39L-137.16 126.87M29.02 -148.87L35.33 -159.35M-131.99 99.71L-140.24 109.27M76.88 -142.15L85.13 -151.71M-113.04 84.17L-121.97 92.63M113.04 -130.1L121.97 -138.57M-76.88 72.12L-85.13 79.49M131.99 -114.55L140.24 -121.93M-29.02 65.4L-35.33 71.84M130.84 -97.88L137.16 -104.33M23.26 65.03L19.84 70.86M109.78 -82.61L113.2 -88.44" stroke="#497899" stroke-width="0.52" opacity="0.48" />
+            <path d="M72 143.19L72 0M48.56 146.98L74.87 -23.01M23.26 149.24L84.47 -49.5M-2.94 149.88L104.77 -85.28M-29.02 148.87L130.84 -116.39M-53.99 146.27L133.99 -108.07M-76.88 142.15L131.99 -99.71M-96.82 136.7L124.91 -91.64M-113.04 130.1L113.04 -84.17M-124.91 122.63L96.82 -77.57M-113 97.58L76.88 -72.12M-95.79 70.8L53.99 -68M-85.4 51.47L29.02 -65.4M-78.89 36.13L2.94 -64.39M-74.88 23.06L-23.26 -65.03M-72.7 11.25L-48.56 -67.29M-72 0L-72 -71.07M-72.7 -11.25L-92.67 -76.25M-74.88 -23.06L-109.78 -82.61M-78.89 -36.13L-122.67 -89.91M-85.4 -51.47L-130.84 -97.88M-95.79 -70.8L-133.99 -106.2M-113 -97.58L-131.99 -114.55M122.67 124.36L104.77 85.28M109.78 131.66L84.47 49.5M92.67 138.02L74.87 23.01M72 0L72 -71.07M72.7 11.25L48.56 -67.29M74.88 23.06L23.26 -65.03M78.89 36.13L-2.94 -64.39M85.4 51.47L-29.02 -65.4M95.79 70.8L-53.99 -68M113 97.58L-76.88 -72.12M124.91 122.63L-96.82 -77.57M113.04 130.1L-113.04 -84.17M96.82 136.7L-124.91 -91.64M76.88 142.15L-131.99 -99.71M53.99 146.27L-133.99 -108.07M29.02 148.87L-130.84 -116.39M2.94 149.88L-104.77 -85.28M-23.26 149.24L-84.47 -49.5M-48.56 146.98L-74.87 -23.01M-72 143.19L-72 -0M-92.67 138.02L-74.87 23.01M-109.78 131.66L-84.47 49.5M-122.67 124.36L-104.77 85.28M113 -97.58L131.99 -114.55M95.79 -70.8L133.99 -106.2M85.4 -51.47L130.84 -97.88M78.89 -36.13L122.67 -89.91M74.88 -23.06L109.78 -82.61M72.7 -11.25L92.67 -76.25" stroke="#6389a6" stroke-width="0.72" opacity="0.52" />
+            <path d="M128.51 119.27A134.02 42.75 0 0 1 -128.51 119.27" stroke="#1a507d" stroke-width="1.2" opacity="0.84" />
+            <path d="M-128.51 119.27A134.02 42.75 0 1 1 128.51 119.27" stroke="#1a507d" stroke-width="1.35" opacity="0.96" />
+            <path d="M107.51 89.45A111.23 35.48 0 0 1 -107.51 89.45" stroke="#1a507d" stroke-width="0.52" opacity="0.33" />
+            <path d="M-107.51 89.45A111.23 35.48 0 1 1 107.51 89.45" stroke="#1a507d" stroke-width="0.66" opacity="0.68" />
+            <path d="M89.54 59.64A91.53 29.2 0 0 1 -89.54 59.64" stroke="#1a507d" stroke-width="0.52" opacity="0.33" />
+            <path d="M-89.54 59.64A91.53 29.2 0 1 1 89.54 59.64" stroke="#1a507d" stroke-width="0.66" opacity="0.68" />
+            <path d="M76.76 29.82A77.35 24.67 0 0 1 -76.76 29.82" stroke="#1a507d" stroke-width="0.52" opacity="0.33" />
+            <path d="M-76.76 29.82A77.35 24.67 0 1 1 76.76 29.82" stroke="#1a507d" stroke-width="0.66" opacity="0.68" />
+            <path d="M72 0A72 22.97 0 0 1 -72 0" stroke="#1a507d" stroke-width="0.52" opacity="0.33" />
+            <path d="M-72 0A72 22.97 0 0 1 72 0" stroke="#1a507d" stroke-width="0.66" opacity="0.68" />
+            <path d="M76.76 -29.82A77.35 24.67 0 1 1 -76.76 -29.82" stroke="#1a507d" stroke-width="0.52" opacity="0.33" />
+            <path d="M-76.76 -29.82A77.35 24.67 0 0 1 76.76 -29.82" stroke="#1a507d" stroke-width="0.66" opacity="0.68" />
+            <path d="M89.54 -59.64A91.53 29.2 0 1 1 -89.54 -59.64" stroke="#1a507d" stroke-width="0.52" opacity="0.33" />
+            <path d="M-89.54 -59.64A91.53 29.2 0 0 1 89.54 -59.64" stroke="#1a507d" stroke-width="0.66" opacity="0.68" />
+            <path d="M107.51 -89.45A111.23 35.48 0 1 1 -107.51 -89.45" stroke="#1a507d" stroke-width="0.52" opacity="0.33" />
+            <path d="M-107.51 -89.45A111.23 35.48 0 0 1 107.51 -89.45" stroke="#1a507d" stroke-width="0.66" opacity="0.68" />
+            <path d="M128.51 -119.27A134.02 42.75 0 1 1 -128.51 -119.27" stroke="#1a507d" stroke-width="1.2" opacity="0.84" />
+            <path d="M-128.51 -119.27A134.02 42.75 0 0 1 128.51 -119.27" stroke="#1a507d" stroke-width="1.35" opacity="0.96" />
+            <path d="M72 0L72 -143.19M74.87 -23.01L92.67 -138.02M84.47 -49.5L109.78 -131.66M104.77 -85.28L122.67 -124.36M-131.99 114.55L-113 97.58M-133.99 106.2L-95.79 70.8M-130.84 97.88L-85.4 51.47M-122.67 89.91L-78.89 36.13M-109.78 82.61L-74.88 23.06M-92.67 76.25L-72.7 11.25M-72 71.07L-72 0M-48.56 67.29L-72.7 -11.25M-23.26 65.03L-74.88 -23.06M2.94 64.39L-78.89 -36.13M29.02 65.4L-85.4 -51.47M53.99 68L-95.79 -70.8M76.88 72.12L-113 -97.58M96.82 77.57L-124.91 -122.63M113.04 84.17L-113.04 -130.1M124.91 91.64L-96.82 -136.7M131.99 99.71L-76.88 -142.15M133.99 108.07L-53.99 -146.27M130.84 116.39L-29.02 -148.87M104.77 85.28L-2.94 -149.88M84.47 49.5L23.26 -149.24M74.87 23.01L48.56 -146.98M72 71.07L72 0M92.67 76.25L72.7 11.25M109.78 82.61L74.88 23.06M122.67 89.91L78.89 36.13M130.84 97.88L85.4 51.47M133.99 106.2L95.79 70.8M131.99 114.55L113 97.58M-104.77 -85.28L-122.67 -124.36M-84.47 -49.5L-109.78 -131.66M-74.87 -23.01L-92.67 -138.02M-72 -0L-72 -143.19M-74.87 23.01L-48.56 -146.98M-84.47 49.5L-23.26 -149.24M-104.77 85.28L2.94 -149.88M-130.84 116.39L29.02 -148.87M-133.99 108.07L53.99 -146.27M-131.99 99.71L76.88 -142.15M-124.91 91.64L96.82 -136.7M-113.04 84.17L113.04 -130.1M-96.82 77.57L124.91 -122.63M-76.88 72.12L113 -97.58M-53.99 68L95.79 -70.8M-29.02 65.4L85.4 -51.47M-2.94 64.39L78.89 -36.13M23.26 65.03L74.88 -23.06M48.56 67.29L72.7 -11.25" stroke="#1a507d" stroke-width="0.93" opacity="0.89" />
+            <path d="M-128.51 119.27L-124.14 113.31L-119.84 107.34L-115.63 101.38L-111.51 95.42L-107.51 89.45L-103.61 83.49L-99.86 77.53L-96.24 71.56L-92.8 65.6L-89.54 59.64L-86.48 53.67L-83.65 47.71L-81.07 41.74L-78.76 35.78L-76.76 29.82L-75.08 23.85L-73.75 17.89L-72.78 11.93L-72.2 5.96L-72 -0L-72.2 -5.96L-72.78 -11.93L-73.75 -17.89L-75.08 -23.85L-76.76 -29.82L-78.76 -35.78L-81.07 -41.74L-83.65 -47.71L-86.48 -53.67L-89.54 -59.64L-92.8 -65.6L-96.24 -71.56L-99.86 -77.53L-103.61 -83.49L-107.51 -89.45L-111.51 -95.42L-115.63 -101.38L-119.84 -107.34L-124.14 -113.31L-128.51 -119.27" stroke="#1a507d" stroke-width="1.32" opacity="0.95" />
+            <path d="M128.51 119.27L124.14 113.31L119.84 107.34L115.63 101.38L111.51 95.42L107.51 89.45L103.61 83.49L99.86 77.53L96.24 71.56L92.8 65.6L89.54 59.64L86.48 53.67L83.65 47.71L81.07 41.74L78.76 35.78L76.76 29.82L75.08 23.85L73.75 17.89L72.78 11.93L72.2 5.96L72 -0L72.2 -5.96L72.78 -11.93L73.75 -17.89L75.08 -23.85L76.76 -29.82L78.76 -35.78L81.07 -41.74L83.65 -47.71L86.48 -53.67L89.54 -59.64L92.8 -65.6L96.24 -71.56L99.86 -77.53L103.61 -83.49L107.51 -89.45L111.51 -95.42L115.63 -101.38L119.84 -107.34L124.14 -113.31L128.51 -119.27" stroke="#1a507d" stroke-width="1.32" opacity="0.95" />
+            <path d="M129.77 100.02L-129.77 -145.96" stroke="#b44929" stroke-width="1.92" opacity="1" />
+            <path d="M-129.77 100.02L129.77 -145.96" stroke="#b44929" stroke-width="1.92" opacity="1" />
+            <circle cx="0" cy="-22.97" r="4.6" fill="#fcfcfa"/>
+            <circle cx="0" cy="-22.97" r="3.45" fill="#aa3f22"/>
+            </g>
+            <g font-family="Georgia,serif" fill="#284b60" font-size="16" transform="translate(299 300)">
+            <text aria-hidden="true"><tspan font-style="italic">x</tspan>² + <tspan font-style="italic">y</tspan>² − <tspan font-style="italic">z</tspan>² = 1</text>
+            </g>
+          </svg>
+        </figure>
+      </section>
+
+      <section id="preprints" class="catalogue" aria-labelledby="preprint-heading">
+        <div class="section-title"><h2 id="preprint-heading">Preprints</h2></div>
+        <!-- Keep articles in reverse chronological order. -->
+        <article>
+          <time datetime="2026-12-23">Dec 2026</time>
+          <div class="paper">
+            <h3><a href="https://arxiv.org/abs/2612.38636">Categorical motivic spectra and categorical motives</a></h3>
+            <details>
+              <summary><span class="id">arXiv:2612.38636</span>Summary<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+              <p>I use twisted framed correspondences to construct the six operations for categorical motivic spectra and categorical motives. A projective bundle formula then gives the six operations for motivic spectra without assuming affine-line invariance.</p>
+            </details>
+          </div>
+          <div class="links">
+            <a class="action" aria-label="Categorical motivic spectra and categorical motives on arXiv" href="https://arxiv.org/abs/2612.38636">arXiv</a>
+            <a class="action" aria-label="PDF of Categorical motivic spectra and categorical motives" href="https://arxiv.org/pdf/2612.38636"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+          </div>
+        </article>
+        <article>
+          <time datetime="2026-12-16">Dec 2026</time>
+          <div class="paper">
+            <h3><a href="https://arxiv.org/abs/2612.26371">Categorical motivic integration</a></h3>
+            <details>
+              <summary><span class="id">arXiv:2612.26371</span>Summary<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+              <p>I use perfect complexes on jet spaces to define a categorical measure on arcs and prove a change of variables formula for proper birational morphisms between smooth varieties.</p>
+            </details>
+          </div>
+          <div class="links">
+            <a class="action" aria-label="Categorical motivic integration on arXiv" href="https://arxiv.org/abs/2612.26371">arXiv</a>
+            <a class="action" aria-label="PDF of Categorical motivic integration" href="https://arxiv.org/pdf/2612.26371"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+          </div>
+        </article>
+        <article>
+          <time datetime="2026-10-26">Oct 2026</time>
+          <div class="paper">
+            <h3><a href="https://arxiv.org/abs/2610.34898">Voevodsky’s motives and zeroth slice of motivic sphere</a></h3>
+            <p class="credit">Revised November 2026</p>
+            <details>
+              <summary><span class="id">arXiv:2610.34898</span>Summary<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+              <p>I identify Voevodsky’s motives with modules over the zeroth slice of the motivic sphere with derived coefficients. After inverting positive residue characteristics, the comparison holds over finite-dimensional Noetherian bases, including singular and nonreduced schemes.</p>
+            </details>
+          </div>
+          <div class="links">
+            <a class="action" aria-label="Voevodsky’s motives and zeroth slice of motivic sphere on arXiv" href="https://arxiv.org/abs/2610.34898">arXiv</a>
+            <a class="action" aria-label="PDF of Voevodsky’s motives and zeroth slice of motivic sphere" href="https://arxiv.org/pdf/2610.34898"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+          </div>
+        </article>
+        <article>
+          <time datetime="2026-07-07">Jul 2026</time>
+          <div class="paper">
+            <h3><a href="https://arxiv.org/abs/2607.06853">Arithmetic of Gysin kernels</a></h3>
+            <p class="credit">Joint work with Vladimir Guletskii</p>
+            <details>
+              <summary><span class="id">arXiv:2607.06853</span>Summary<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+              <p>We study the Gysin map on zero-cycles from the generic curve of a Lefschetz pencil to the ambient surface. Using étale monodromy, we prove three dichotomy theorems for its kernel in arbitrary characteristic.</p>
+            </details>
+          </div>
+          <div class="links">
+            <a class="action" aria-label="Arithmetic of Gysin kernels on arXiv" href="https://arxiv.org/abs/2607.06853">arXiv</a>
+            <a class="action" aria-label="PDF of Arithmetic of Gysin kernels" href="https://arxiv.org/pdf/2607.06853"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+          </div>
+        </article>
+        <article>
+          <time datetime="2025-10-20">Oct 2025</time>
+          <div class="paper">
+            <h3><a href="https://arxiv.org/abs/2510.17194">Étale motives with and without transfers</a></h3>
+            <p class="credit">Revised October 2026</p>
+            <details>
+              <summary><span class="id">arXiv:2510.17194</span>Summary<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+              <p>I prove that adding finite transfers gives an equivalent category of stable étale motives over any finite-dimensional Noetherian scheme, with coefficients in any commutative ring.</p>
+            </details>
+          </div>
+          <div class="links">
+            <a class="action" aria-label="Étale motives with and without transfers on arXiv" href="https://arxiv.org/abs/2510.17194">arXiv</a>
+            <a class="action" aria-label="PDF of Étale motives with and without transfers" href="https://arxiv.org/pdf/2510.17194"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+          </div>
+        </article>
+      </section>
+
+      <section id="notes" class="catalogue" aria-labelledby="notes-heading">
+        <div class="section-title"><h2 id="notes-heading">Notes</h2></div>
+        <article>
+          <span class="type">Geometry</span>
+          <div class="paper"><h3><a href="https://github.com/BoZhang9511/bozhang9511.github.io/blob/main/Notes/Quot%20and%20Hilbert%20schemes/Quot_Scheme_and_Hilbert_Scheme.pdf">Quot and Hilbert schemes</a></h3></div>
+          <div class="links">
+            <a class="action" aria-label="Source archive of the notes on Quot and Hilbert schemes" href="https://raw.githubusercontent.com/BoZhang9511/bozhang9511.github.io/main/Notes/Quot%20and%20Hilbert%20schemes/Quot%20Scheme%20and%20Hilbert%20Scheme.zip">Source (ZIP)</a>
+            <a class="action" aria-label="PDF of the notes on Quot and Hilbert schemes" href="https://raw.githubusercontent.com/BoZhang9511/bozhang9511.github.io/main/Notes/Quot%20and%20Hilbert%20schemes/Quot_Scheme_and_Hilbert_Scheme.pdf"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+          </div>
+        </article>
+      </section>
+
+      <section id="education" class="catalogue" aria-labelledby="education-heading">
+        <div class="section-title"><h2 id="education-heading">Education</h2></div>
+        <article>
+          <span class="type">2019–2026</span>
+          <div class="paper">
+            <h3>Capital Normal University</h3>
+            <p>Integrated master’s and doctoral program in Mathematics</p>
+            <p>I defended my dissertation, <em>Gysin kernel on surfaces and equivalence of rational motives</em>, in May 2026. My doctoral advisor was Professor Fei Xu.</p>
+          </div>
+        </article>
+        <article>
+          <span class="type">2013–2017</span>
+          <div class="paper">
+            <h3>Beijing Institute of Technology</h3>
+            <p>Bachelor of Engineering in Computer Science and Technology</p>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer>
+      <span>Bo Zhang &nbsp;·&nbsp; Beijing, China</span>
+      <a class="top" href="#top">Back to top</a>
+    </footer>
+  </div>
+</body>
+</html>
